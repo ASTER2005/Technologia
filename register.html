@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampuSphere | Register</title>
+  <link rel="stylesheet" href="style.css" />
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    body {
+      background: url('register-bg.jpg') no-repeat center center/cover;
+      height: 100vh;
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+    .navbar {
+      background-color: rgba(0, 0, 0, 0.7);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+    }
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 500;
+    }
+    .navbar a:hover {
+      color: #ffd700;
+    }
+    .register-form {
+      background: rgba(255, 255, 255, 0.92);
+      color: #222;
+      padding: 35px;
+      max-width: 450px;
+      width: 90%;
+      margin: 60px auto;
+      border-radius: 15px;
+      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.3);
+    }
+    .register-form h2 {
+      text-align: center;
+      color: #111;
+      margin-bottom: 25px;
+    }
+    .register-form label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .register-form input,
+    .register-form select {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+    .register-form button {
+      width: 100%;
+      padding: 12px;
+      background-color: #0078d7;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .register-form button:hover {
+      background-color: #005bb5;
+    }
+    @media (max-width: 600px) {
+      .register-form {
+        margin: 30px auto;
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-logo">🌐 CampuSphere</div>
+    <ul>
+      <li><a href="dashboard.html">Home</a></li>
+    </ul>
+  </nav>
+  <main>
+    <form class="register-form" id="registrationForm">
+      <h2>Registration Portal</h2>
+      <label for="fullname">Full Name</label>
+      <input type="text" id="fullname" placeholder="Enter your full name" required />
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="Enter your email" required />
+      <label for="category">Select Registration Type</label>
+      <select id="category" required onchange="updateOptions()">
+        <option value="">Choose Category</option>
+        <option value="event">Event</option>
+        <option value="club">Club</option>
+        <option value="workshop">Workshop</option>
+      </select>
+      <label for="optionSelect">Select Option</label>
+      <select id="optionSelect" required>
+        <option value="">Select an option above first</option>
+      </select>
+      <button type="submit">Register Now</button>
+    </form>
+  </main>
+  <script>
+    function updateOptions() {
+      const category = document.getElementById("category").value;
+      const optionSelect = document.getElementById("optionSelect");
+      optionSelect.innerHTML = ""; 
+      let options = [];
+      if (category === "event") {
+        options = ["Hackathon 2025", "Tech Fest", "AI Expo", "Cultural Fest"];
+      } else if (category === "club") {
+        options = ["Coding Club", "Music Club", "Robotics Club", "Photography Club", "Literary Club"];
+      } else if (category === "workshop") {
+        options = ["Web Development", "AI & ML", "Drone Technology", "Entrepreneurship"];
+      }
+      if (options.length > 0) {
+        options.forEach(opt => {
+          const newOption = document.createElement("option");
+          newOption.value = opt;
+          newOption.textContent = opt;
+          optionSelect.appendChild(newOption);
+        });
+      } else {
+        const defaultOption = document.createElement("option");
+        defaultOption.textContent = "Select an option above first";
+        optionSelect.appendChild(defaultOption);
+      }
+    }
+    document.getElementById("registrationForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("🎉 Registration Successful!");
+      window.location.href = "dashboard.html";
+    });
+  </script>
+   <footer>
+    <div class="social-icons">
+      <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+    </div>
+    <p>© 2025 CampuSphere | All Rights Reserved</p>
+  </footer>
+</body>
+</html>
