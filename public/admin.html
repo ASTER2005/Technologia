@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CampuSphere | Admin Panel</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Add your custom styles here */
+    body {
+      font-family: "Poppins", sans-serif;
+      background: url("dashboard-bg.jpg") no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      margin: 0;
+      padding: 20px;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: -1;
+    }
+
+    h1 {
+      color: #00bfff;
+      text-align: center;
+      margin-bottom: 30px;
+      text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+    }
+
+    .tabs {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .tabs button {
+      padding: 12px 25px;
+      background: rgba(0, 0, 0, 0.6);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 0 10px;
+      transition: background 0.3s;
+    }
+
+    .tabs button:hover {
+      background: #00bfff;
+    }
+
+    /* Sections for events and clubs */
+    .section {
+      display: none;
+    }
+
+    #events-section,
+    #clubs-section {
+      display: block;
+    }
+
+    /* Form styles */
+    form {
+      max-width: 600px;
+      margin: 0 auto 50px auto;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 25px;
+      border-radius: 12px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #00bfff;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      margin-bottom: 18px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.25);
+      color: white;
+      resize: vertical;
+    }
+
+    textarea {
+      min-height: 80px;
+    }
+
+    button {
+      background: #00bfff;
+      border: none;
+      padding: 12px 25px;
+      font-size: 1.1rem;
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #008ecc;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Admin Panel — Manage Events & Clubs</h1>
+
+  <!-- Navigation Tabs -->
+  <div class="tabs">
+    <button onclick="showSection('events')">Manage Events</button>
+    <button onclick="showSection('clubs')">Manage Clubs</button>
+  </div>
+
+  <!-- Event Section -->
+  <div id="events-section" class="section">
+    <h2>Manage Events</h2>
+    <form id="eventForm">
+      <input type="hidden" id="eventId">
+      <label for="title">Title</label>
+      <input type="text" id="title" required />
+      <label for="date">Date</label>
+      <input type="date" id="date" required />
+      <label for="location">Location</label>
+      <input type="text" id="location" required />
+      <label for="description">Description</label>
+      <textarea id="description" required></textarea>
+      <button type="submit">Save Event</button>
+    </form>
+    <div id="eventsList"></div>
+  </div>
+
+  <!-- Club Section -->
+  <div id="clubs-section" class="section">
+    <h2>Manage Clubs</h2>
+    <form id="clubForm">
+      <input type="hidden" id="clubId">
+      <label for="clubName">Club Name</label>
+      <input type="text" id="clubName" required />
+      <label for="clubDescription">Description</label>
+      <textarea id="clubDescription" required></textarea>
+      <button type="submit">Save Club</button>
+    </form>
+    <div id="clubsList"></div>
+  </div>
+
+  <!-- JS files for event and club handling -->
+  <script src="ad-event.js"></script>
+  <script src="ad-club.js"></script>
+
+  <script>
+    // Function to switch between event and club sections
+    function showSection(section) {
+      const eventsSection = document.getElementById('events-section');
+      const clubsSection = document.getElementById('clubs-section');
+      if (section === 'events') {
+        eventsSection.style.display = 'block';
+        clubsSection.style.display = 'none';
+      } else {
+        eventsSection.style.display = 'none';
+        clubsSection.style.display = 'block';
+      }
+    }
+
+    // Default view: show events section
+    showSection('events');
+  </script>
+</body>
+</html>

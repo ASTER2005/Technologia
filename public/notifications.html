@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampuSphere | Notifications</title>
+  <link rel="stylesheet" href="style.css" />
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Poppins", sans-serif;
+      background: url("notifications-bg.jpg") no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      color: #fff;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 0;
+    }
+    .navbar {
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.75);
+      padding: 15px 40px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+    .nav-logo {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #00bfff;
+    }
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    .navbar a:hover {
+      color: #00bfff;
+    }
+    .main-container {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      max-width: 900px;
+      margin: 60px auto;
+      padding: 20px;
+      text-align: center;
+      animation: fadeIn 1s ease;
+    }
+    .main-container h2 {
+      font-size: 2.2rem;
+      color: #00bfff;
+      margin-bottom: 30px;
+      text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.6);
+    }
+    .notifications-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .notification-item {
+      background: rgba(255, 255, 255, 0.95);
+      border-left: 6px solid #00bfff;
+      border-radius: 12px;
+      padding: 18px 25px;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      color: #1b1b1b;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .notification-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    }
+    .notification-icon {
+      font-size: 1.8rem;
+      flex-shrink: 0;
+    }
+    .notification-item h3 {
+      margin-bottom: 5px;
+      font-size: 1.1rem;
+      color: #0047ab;
+    }
+    .notification-item p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: #333;
+    }
+    .event { border-left-color: #00bfff; }
+    .club { border-left-color: #00ffb3; }
+    .alert { border-left-color: #ff4d4d; }
+    .info { border-left-color: #ffa500; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .main-container {
+        margin: 30px 10px;
+      }
+      .notification-item {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-logo">🌐 CampuSphere</div>
+    <ul>
+      <li><a href="dashboard.html">Home</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="clubs.html">Clubs</a></li>
+      <li><a href="exam-schedule.html">Exams</a></li>
+      <li><a href="index.html">Logout</a></li>
+    </ul>
+  </nav>
+  <main class="main-container">
+    <h2>📢 Notifications</h2>
+    <div class="notifications-list">
+      <div class="notification-item event">
+        <span class="notification-icon">🎉</span>
+        <div>
+          <h3>New Hackathon!</h3>
+          <p>Register now to participate in the 48-hour coding challenge with exciting prizes.</p>
+        </div>
+      </div>
+      <div class="notification-item club">
+        <span class="notification-icon">🤖</span>
+        <div>
+          <h3>Robotics Club Meetup</h3>
+          <p>Tomorrow at 4 PM in Lab 3. Join us to build a new campus delivery robot!</p>
+        </div>
+      </div>
+      <div class="notification-item alert">
+        <span class="notification-icon">⚠️</span>
+        <div>
+          <h3>Project Deadline Reminder</h3>
+          <p>All project reports must be submitted by 11:59 PM today via the student portal.</p>
+        </div>
+      </div>
+      <div class="notification-item info">
+        <span class="notification-icon">🎓</span>
+        <div>
+          <h3>Career Fair Announcement</h3>
+          <p>Campus placement drive on 25th Oct — over 20 top companies will be visiting!</p>
+        </div>
+      </div>
+    </div>
+  </main>
+   <footer>
+    <div class="social-icons">
+      <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+    </div>
+    <p>© 2025 CampuSphere | All Rights Reserved</p>
+  </footer>
+</body>
+</html>

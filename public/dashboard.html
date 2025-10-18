@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampuSphere | Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: url("dashboard-bg.jpg") no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 0;
+    }
+
+  
+    .navbar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 15px 40px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(6px);
+    }
+    .nav-logo {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #00bfff;
+      letter-spacing: 1px;
+    }
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .navbar a:hover {
+      color: #00bfff;
+    }
+
+    .main-container {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 40px;
+      flex: 1;
+    }
+
+    .main-container h2 {
+      font-size: 2rem;
+      margin-bottom: 30px;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+      color: #00bfff;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      justify-items: center;
+      margin-top: 20px;
+    }
+    .card {
+      width: 250px;
+      height: 280px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(6px);
+      border-radius: 16px;
+      padding: 20px;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+    .card img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: #00bfff;
+    }
+    .card p {
+      font-size: 0.95rem;
+      color: #e6e6e6;
+    }
+
+    footer {
+      position: relative;
+      z-index: 2;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+      text-align: center;
+      padding: 20px 0;
+      color: #ccc;
+      font-size: 0.95rem;
+      box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.3);
+      border-top: 1px solid rgba(0, 191, 255, 0.3);
+    }
+
+    .social-icons {
+      margin-bottom: 10px;
+    }
+
+    .social-icons a {
+      color: #00bfff;
+      margin: 0 12px;
+      font-size: 1.5rem;
+      transition: transform 0.3s ease, color 0.3s ease, text-shadow 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      color: #fff;
+      transform: scale(1.2);
+      text-shadow: 0 0 10px #00bfff;
+    }
+
+    footer p {
+      margin: 5px 0 0;
+    }
+
+    @media (max-width: 768px) {
+      .main-container {
+        padding: 20px;
+      }
+      .cards {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        width: 85%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-logo">🌐 CampuSphere</div>
+    <ul>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="clubs.html">Clubs</a></li>
+      <li><a href="exam-schedule.html">Exams</a></li>
+      <li><a href="notifications.html">Notifications</a></li>
+      <li><a href="index.html">Logout</a></li>
+    </ul>
+  </nav>
+
+  <main class="main-container">
+    <h2>Welcome, User!</h2>
+    <div class="cards">
+      <div class="card" onclick="window.location.href='events.html'">
+        <img src="events-card.jpg" alt="Events" />
+        <h3>Upcoming Events</h3>
+        <p>Hackathon, Workshop, Cultural Fest…</p>
+      </div>
+      <div class="card" onclick="window.location.href='clubs.html'">
+        <img src="clubs-card.jpeg" alt="Clubs" />
+        <h3>Club Activities</h3>
+        <p>Explore Robotics, Coding, Music & more.</p>
+      </div>
+      <div class="card" onclick="window.location.href='notifications.html'">
+        <img src="notifications-card.jpg" alt="Notifications" />
+        <h3>Notifications</h3>
+        <p>You have 3 unread alerts.</p>
+      </div>
+      <div class="card" onclick="window.location.href='register.html'">
+        <img src="register-card.jpg" alt="Register" />
+        <h3>Quick Links</h3>
+        <p>Register for Events instantly.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="social-icons">
+      <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+    </div>
+    <p>© 2025 CampuSphere | All Rights Reserved</p>
+  </footer>
+</body>
+</html>
